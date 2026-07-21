@@ -1,0 +1,23 @@
+Skipping image OS validation for hb__6cf1fba3f09fe066e237a86e71389e17: docker inspect returned 1
+Collecting main service artifacts
+Failed to download artifact '/app/report.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "/home/neelam/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+    ...<3 lines>...
+    )
+  File "/home/neelam/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker.py", line 1052, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "/home/neelam/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker.py", line 1037, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "/home/neelam/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker_unix.py", line 185, in download_file
+    await self._env._run_docker_compose_command(
+    ...<2 lines>...
+    )
+  File "/home/neelam/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker.py", line 656, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__9dewpxe__env --project-directory /mnt/c/Users/neela/OneDrive/Desktop/projects/fix-task-broken/log-report/environment -f /tmp/tmpz2l5ae2z/log-report__9DEwPXe__env-docker-compose-resources.json -f /home/neelam/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmpneih3dum/docker-compose-environment.json -f /tmp/tmp35waqoxe/docker-compose-mounts.json cp main:/app/report.json jobs/2026-07-21__20-03-57/log-report__9DEwPXe/artifacts/app/report.json. Return code: 1. Stdout:  log-report__9dewpxe__env-main-1 Copying log-report__9dewpxe__env-main-1:/app/report.json to jobs/2026-07-21__20-03-57/log-report__9DEwPXe/artifacts/app/report.json
+Error response from daemon: Could not find the file /app/report.json in container 1d9e7e815a98a409b828b4abac06bd4c343e33b7248bcb08cecb3bd827db210e
+. Stderr: None. 

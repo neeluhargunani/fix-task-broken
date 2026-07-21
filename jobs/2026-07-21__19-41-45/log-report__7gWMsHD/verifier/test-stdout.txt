@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 3 items
+
+../tests/test_outputs.py .F.                                             [100%]
+
+=================================== FAILURES ===================================
+_______________________________ test_unique_ips ________________________________
+
+    def test_unique_ips():
+        """Success criterion 2: report.json contains the exact unique IP count."""
+        data = json.loads(Path("/app/report.json").read_text())
+>       assert data["unique_ips"] == 4
+E       assert 3 == 4
+
+/tests/test_outputs.py:14: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_total_requests
+PASSED ../tests/test_outputs.py::test_top_path
+FAILED ../tests/test_outputs.py::test_unique_ips - assert 3 == 4
+========================= 1 failed, 2 passed in 0.04s ==========================
